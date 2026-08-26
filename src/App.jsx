@@ -7,12 +7,15 @@ import HistoryView from './views/HistoryView'
 import { PHASES } from './data/phases'
 import { Sheet } from './components/ui'
 import { ymd } from './lib/date'
+import { useHashRoute } from './lib/useHashRoute'
 
 const TABS = [
   { id: 'today', label: 'Today', icon: '◉' },
   { id: 'calendar', label: 'Calendar', icon: '▤' },
   { id: 'history', label: 'History', icon: '◷' },
 ]
+
+const ROUTES = TABS.map((t) => t.id)
 
 function TabBar({ tab, setTab }) {
   return (
@@ -24,6 +27,7 @@ function TabBar({ tab, setTab }) {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
+              aria-current={active ? 'page' : undefined}
               className="flex flex-1 flex-col items-center gap-1 py-1.5 transition-colors"
             >
               <span className={`text-lg leading-none ${active ? 'text-acid' : 'text-white/30'}`}>{t.icon}</span>
@@ -170,7 +174,7 @@ function SettingsSheet({ open, onClose }) {
 }
 
 function Shell() {
-  const [tab, setTab] = useState('today')
+  const [tab, setTab] = useHashRoute(ROUTES)
   const [settings, setSettings] = useState(false)
   const { settings: st } = useStore()
 
